@@ -239,11 +239,6 @@ PlasmoidItem {
 
     onReadyChanged: considerOffer()
     onCountChanged: considerOffer()
-    onExpandedChanged: {
-        if (!expanded) {
-            offered = false;
-        }
-    }
 
     function receiveStatus(stdout: string): void {
         const next = {};
@@ -385,6 +380,8 @@ PlasmoidItem {
         if (updates.expanded) {
             now = Date.now();
             refreshStatus();
+        } else {
+            offered = false;
         }
     }
 
